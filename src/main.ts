@@ -21,6 +21,7 @@ new Phaser.Game({
   backgroundColor: '#080d14',
   pixelArt: true,
   roundPixels: true,
+  input: { activePointers: 3 },
   // O CSS centraliza o canvas; evitar o autoCenter do Phaser para não aplicar offset duplo.
   scale: { mode: Phaser.Scale.FIT },
   physics: { default: 'arcade', arcade: { debug: false } },

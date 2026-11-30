@@ -38,7 +38,7 @@ export class HUD {
     // 1. TOP-LEFT: ORNATE REALITY AMULET / CREST (Authentic Game UI)
     // ==============================================================
     this.realityContainer = scene.add.container(26, 22).setSize(240, 58).setInteractive({ useHandCursor: true });
-    this.realityContainer.on('pointerdown', () => actions?.toggleReality?.());
+    // A troca de realidade é tratada pelo hit test da cena para garantir toque mobile.
 
     // Carved metallic backing plate with beveled edges
     const amuletBg = scene.add.graphics();

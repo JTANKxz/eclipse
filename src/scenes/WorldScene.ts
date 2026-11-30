@@ -128,6 +128,35 @@ export class WorldScene extends Phaser.Scene {
     this.questCompass = new QuestCompass(this);
     this.createTouchControls();
 
+    // Hit testing por coordenadas de tela: mais confiável em celulares e telas FIT.
+    this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+      if (this.dialogueBox.isOpen || this.inventoryModal.isOpen ||
+          this.journalModal.isOpen || this.pauseModal.isOpen) return;
+
+      const { width, height } = this.scale;
+      const onAmulet = pointer.x >= 18 && pointer.x <= 274 &&
+        pointer.y >= 14 && pointer.y <= 88;
+      if (onAmulet) {
+        this.toggleReality();
+        return;
+      }
+
+      if (!isMobileDevice()) return;
+
+      const realityX = width - 220;
+      const realityY = height - 72;
+      if (Math.abs(pointer.x - realityX) <= 54 && Math.abs(pointer.y - realityY) <= 54) {
+        this.toggleReality();
+        return;
+      }
+
+      const interactX = width - 122;
+      const interactY = height - 112;
+      if (Math.abs(pointer.x - interactX) <= 58 && Math.abs(pointer.y - interactY) <= 58) {
+        this.interact();
+      }
+    });
+
     // Clique no indicador fixo do HUD executa a mesma ação do botão mobile.
     // O hit test fica no input global para funcionar igualmente em mouse e toque.
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
@@ -643,17 +672,10 @@ export class WorldScene extends Phaser.Scene {
     const realityButton = this.add.image(realityX, realityY, 'mobile-button-reality')
       .setDisplaySize(82, 82).setInteractive({ useHandCursor: true });
 
-    interactButton.on('pointerdown', () => {
-      interactButton.setScale(0.68);
-      this.interact();
-    });
+    // A ação é tratada pelo hit test global da cena; o objeto fica apenas visual.
     interactButton.on('pointerup', () => interactButton.setScale(0.72));
     interactButton.on('pointerout', () => interactButton.setScale(0.72));
-    realityButton.on('pointerdown', () => {
-      realityButton.setScale(0.62);
-      if (!this.dialogueBox.isOpen && !this.inventoryModal.isOpen &&
-          !this.journalModal.isOpen && !this.pauseModal.isOpen) this.toggleReality();
-    });
+    // A ação é tratada pelo hit test global da cena; o objeto fica apenas visual.
     realityButton.on('pointerup', () => realityButton.setScale(0.64));
     realityButton.on('pointerout', () => realityButton.setScale(0.64));
 
@@ -840,8 +862,9 @@ export class WorldScene extends Phaser.Scene {
     // seleciona a conversa e mostra a ação no mesmo canto do HUD.
     this.input.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
       if (this.dialogueBox.isOpen || this.pauseModal.isOpen || this.inventoryModal.isOpen || this.journalModal.isOpen) return;
-      const tapDistance = Phaser.Math.Distance.Between(pointer.worldX, pointer.worldY, this.nemo.x, this.nemo.y);
-      if (tapDistance <= 58) {
+      const worldPoint = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
+      const tapDistance = Phaser.Math.Distance.Between(worldPoint.x, worldPoint.y, this.nemo.x, this.nemo.y);
+      if (tapDistance <= 92) {
         this.nemoSelected = true;
         this.updateNearestInteractable();
       }
