@@ -17,6 +17,7 @@ export class DialogueBox {
   private messageText: Phaser.GameObjects.Text;
   private continueChevron: Phaser.GameObjects.Text;
   private continueHint: Phaser.GameObjects.Text;
+  private continueButton: Phaser.GameObjects.Container;
 
   private currentData: DialogueData | null = null;
   private lineIndex = 0;
@@ -107,13 +108,32 @@ export class DialogueBox {
       ease: 'Sine.easeInOut',
     });
 
-    this.continueHint = scene.add.text(boxX + boxW / 2 - 50, boxY + boxH / 2 - 28, isMobileDevice() ? 'TOQUE PARA AVANÇAR' : 'CLIQUE OU TOQUE PARA AVANÇAR', {
+    this.continueHint = scene.add.text(boxX + boxW / 2 - 50, boxY + boxH / 2 - 28, isMobileDevice() ? 'TOQUE PARA AVANCAR' : 'CLIQUE OU TOQUE PARA AVANCAR', {
       fontFamily: 'DM Sans',
       fontSize: '10px',
       fontStyle: 'bold',
       color: '#93a7ba',
       letterSpacing: 1,
     }).setOrigin(1, 0.5);
+
+    // Dedicated mobile dialogue action. Gameplay controls are hidden while this is shown.
+    const continueButtonBg = scene.add.graphics();
+    continueButtonBg.fillStyle(0x263b4b, 1);
+    continueButtonBg.fillRoundedRect(-72, -19, 144, 38, 8);
+    continueButtonBg.lineStyle(2, 0xd4bc82, 1);
+    continueButtonBg.strokeRoundedRect(-72, -19, 144, 38, 8);
+    const continueButtonText = scene.add.text(0, 0, 'CONTINUAR  >', {
+      fontFamily: 'Cinzel', fontSize: '12px', fontStyle: 'bold',
+      color: '#ffe6a4', letterSpacing: 1,
+    }).setOrigin(0.5);
+    this.continueChevron.setVisible(!isMobileDevice());
+    this.continueButton = scene.add.container(boxX + boxW / 2 - 104, boxY + boxH / 2 - 27, [
+      continueButtonBg,
+      continueButtonText,
+    ]).setSize(144, 38).setInteractive({ useHandCursor: true });
+    this.continueButton.on('pointerdown', () => this.advance());
+    this.continueButton.setVisible(isMobileDevice());
+    this.continueHint.setVisible(!isMobileDevice());
 
     // Click anywhere on panel to advance
     const clickZone = scene.add.rectangle(boxX, boxY, boxW, boxH, 0x000000, 0.001).setInteractive({ useHandCursor: true });
@@ -130,6 +150,7 @@ export class DialogueBox {
       this.messageText,
       this.continueChevron,
       this.continueHint,
+      this.continueButton,
     ]);
     this.container.setScrollFactor(0).setDepth(300).setVisible(false);
   }
@@ -149,7 +170,7 @@ export class DialogueBox {
       if (this.typeTimer) this.typeTimer.remove();
       this.isTyping = false;
       this.messageText.setText(this.fullText);
-      this.continueChevron.setVisible(true);
+      this.continueChevron.setVisible(!isMobileDevice());
       sound.playDialogueBlip();
       return;
     }
@@ -184,7 +205,7 @@ export class DialogueBox {
         }
         if (this.displayedLength >= this.fullText.length) {
           this.isTyping = false;
-          this.continueChevron.setVisible(true);
+          this.continueChevron.setVisible(!isMobileDevice());
         }
       },
     });

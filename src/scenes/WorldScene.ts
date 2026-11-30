@@ -1300,8 +1300,12 @@ export class WorldScene extends Phaser.Scene {
       this.interact();
     }
 
-    // Stop player movement during dialogue or open modals
-    if (this.dialogueBox.isOpen || this.inventoryModal.isOpen || this.journalModal.isOpen || this.pauseModal.isOpen) {
+    // Hide every mobile gameplay control while a dialogue or modal is open.
+    const uiBlocked = this.dialogueBox.isOpen || this.inventoryModal.isOpen || this.journalModal.isOpen || this.pauseModal.isOpen;
+    this.touchControls?.setVisible(!uiBlocked);
+    if (uiBlocked) {
+      this.touchMoveX = 0;
+      this.touchMoveY = 0;
       this.player.setVelocity(0, 0);
       this.player.anims.stop();
       this.nemoSelected = false;
