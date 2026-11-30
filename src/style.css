@@ -1,0 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root{font-family:'DM Sans',sans-serif;color:#f5edda;background:#080d14;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:100%;height:100%;min-height:100%;overflow:hidden;background:#080d14;overscroll-behavior:none;touch-action:none}
+#game-root{position:fixed;inset:0;width:100vw;height:100dvh;display:grid;place-items:center;background:#080d14;overflow:hidden;touch-action:none}
+html:fullscreen,html:fullscreen body{width:100vw;height:100dvh;background:#080d14}
+#game-root canvas{display:block;outline:none;image-rendering:pixelated;max-width:100vw;max-height:100dvh;touch-action:none}
+#mobile-orientation-gate{display:none;position:fixed;inset:0;z-index:9999;place-items:center;padding:24px;background:radial-gradient(ellipse at 50% 42%,#28164c 0%,#120d25 48%,#070911 100%);color:#f7efff;text-align:center}
+.mobile-gate-card{width:min(100%,420px);padding:30px 26px;border:1px solid rgba(192,151,255,.65);border-radius:22px;background:linear-gradient(145deg,rgba(34,23,62,.96),rgba(8,10,22,.98));box-shadow:0 0 50px rgba(139,83,255,.2),inset 0 0 28px rgba(167,118,255,.08)}
+.mobile-gate-mark{font-size:34px;color:#c9a2ff;text-shadow:0 0 20px #9b62ff}
+.mobile-gate-kicker{margin:8px 0;color:#b9a3d9;font-size:9px;letter-spacing:3px}
+.mobile-gate-card h1{margin:4px 0;font-family:'Cinzel',serif;font-size:38px;letter-spacing:7px;color:#f3eaff;text-shadow:0 0 22px rgba(169,111,255,.7)}
+.mobile-gate-copy{margin:8px 0 24px;color:#c7badc;font-size:13px}
+#mobile-orientation-start{width:100%;min-height:54px;border:1px solid #c4a0ff;border-radius:12px;background:linear-gradient(180deg,#7047a9,#3d2867);box-shadow:0 0 22px rgba(155,98,255,.24),inset 0 1px rgba(255,255,255,.18);color:#fff;font:700 12px 'DM Sans',sans-serif;letter-spacing:1.5px}
+#mobile-orientation-start:disabled{opacity:.72}
+.mobile-gate-card span{display:block;margin-top:16px;color:#9888b3;font-size:10px;letter-spacing:.5px;line-height:1.5}
+@media (pointer:coarse) and (orientation:landscape){
+  #game-root{width:100vw;height:100dvh}
+  #game-root canvas{width:100%;height:100%;object-fit:contain}
+  #mobile-orientation-gate{display:grid}
+  body.mobile-fullscreen #mobile-orientation-gate{display:none}
+}
+@media (pointer:coarse) and (orientation:portrait){
+  #game-root canvas{display:none}
+  #mobile-orientation-gate{display:grid}
+}

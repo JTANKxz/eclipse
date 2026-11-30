@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Eclipse: O Despertar",
+  "short_name": "Eclipse",
+  "description": "Uma jornada de memórias pelo mundo de Asterion.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#080d14",
+  "theme_color": "#160d2a",
+  "icons": [
+    { "src": "/assets/art/eclipse-cover.jpg", "sizes": "any", "type": "image/jpeg", "purpose": "any" }
+  ]
+}
